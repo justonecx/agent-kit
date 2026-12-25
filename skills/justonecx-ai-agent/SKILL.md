@@ -5,6 +5,18 @@ description: Set up the JustOneCX AI agent that answers chat visitors, from star
 
 # Set up the AI agent
 
+## First: use the newest SDK
+
+When this repository contains the app or site that runs JustOneCX, check its SDK before you do anything else. An old SDK can lack the feature you are about to set up. How it is installed decides what to do:
+
+- **npm** (`@justonecx/sdk` in a `package.json`): compare the installed version with `npm view @justonecx/sdk version` (`workspace_status` also returns it as `sdk.latestVersion`). If it is older, read what changed at https://docs.justonecx.com/versions, tell the person which version you move to, update it with the project's own package manager (`npm install @justonecx/sdk@latest`, or the same with pnpm, yarn or bun), and run the project's build or type check.
+- **Script tag** with `justonecx-sdk.global.js`: it always loads the newest version. Nothing to do.
+- **Script tag** with a version in the name (`justonecx-sdk.v0.4.0.global.js`): somebody pinned it on purpose. Say that a newer version exists, and change it only after a yes.
+
+No app code here, or JustOneCX is not installed yet: go on, a new install gets the newest version. The update reaches visitors when the person deploys their app, so tell them that.
+
+## The task
+
 The AI agent answers chat visitors from the customer's website and Help center, and hands over to a person when it is not sure. The AI runs on the customer's own account. A small program with public code, the connector, runs in their Cloudflare account and calls the AI. JustOneCX charges nothing for AI and never gets an AI key.
 
 Needs the `justonecx` MCP server with "Make changes live" (tool `ai_agent`). Without it, ask for the connection code (Chat → AI agent, it is not a password), run the command from step 4 without `--no-open`, and tell the person to press Connect on the page that opens. The page guides them through the rest.
@@ -58,6 +70,7 @@ Do the work yourself and tell the person only what they must do: sign up, press 
 
 ## Rules for every JustOneCX task
 
+- Every kind of job has its own skill: `justonecx-integrate`, `justonecx-plan`, `justonecx-tours`, `justonecx-announce`, `justonecx-surveys`, `justonecx-ai-agent`, `justonecx-support`, `justonecx-doctor`. When the task moves to another job, read that skill first. The list with links: https://docs.justonecx.com/ai/skills/index.md
 - You act as the signed-in person, limited to what their role allows and to the access level they approved. A `blocked` result is final: explain `message` to the person and give them `fixInDashboard.url` and its steps. Never try another route around it.
 - Everything you create is a draft. Publish only with the `publish_content` tool, only after showing the person the preview or the text and getting a clear yes. With a drafts-only connection, give them the dashboard link to publish.
 - Keys: save every item under a short, stable key (`export-flow`, `dark-mode-launch`). Reuse the key to update. Read first (`get_*`), then save with `expectedVersion`. A `conflict` means a person changed it: read again and show them the difference before saving.

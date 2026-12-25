@@ -29,7 +29,18 @@ Copy `cursor/mcp.json` to `.cursor/mcp.json` and `cursor/justonecx.mdc` to `.cur
 
 ## What is in the skills
 
-`justonecx-plan`, `-integrate`, `-tours`, `-announce`, `-surveys`, `-support`, `-ai-agent` and `-doctor`. They cover planning, installing the SDK, product tours, announcements and What's new entries, surveys, the chat inbox, analytics and roadmap, setting up the AI agent, and finding out why something does not show.
+| Skill | Job |
+|---|---|
+| [justonecx-integrate](skills/justonecx-integrate/SKILL.md) | Install and connect the SDK, identify users, check that it works |
+| [justonecx-plan](skills/justonecx-plan/SKILL.md) | Study the product and propose what to build |
+| [justonecx-tours](skills/justonecx-tours/SKILL.md) | Product tours and checklists |
+| [justonecx-announce](skills/justonecx-announce/SKILL.md) | Announcements and What's new entries |
+| [justonecx-surveys](skills/justonecx-surveys/SKILL.md) | NPS, CSAT, CES and feedback surveys |
+| [justonecx-ai-agent](skills/justonecx-ai-agent/SKILL.md) | The free AI agent that answers chat visitors |
+| [justonecx-support](skills/justonecx-support/SKILL.md) | Chat inbox, customers, analytics, ideas and roadmap |
+| [justonecx-doctor](skills/justonecx-doctor/SKILL.md) | Find out why something does not show |
+
+Every skill first checks that your app uses the newest JustOneCX SDK.
 
 ## Not here
 

@@ -5,6 +5,18 @@ description: Find out why JustOneCX content doesn't show (tour, announcement, su
 
 # Why doesn't it show?
 
+## First: use the newest SDK
+
+When this repository contains the app or site that runs JustOneCX, check its SDK before you do anything else. An old SDK can lack the feature you are about to set up. How it is installed decides what to do:
+
+- **npm** (`@justonecx/sdk` in a `package.json`): compare the installed version with `npm view @justonecx/sdk version` (`workspace_status` also returns it as `sdk.latestVersion`). If it is older, read what changed at https://docs.justonecx.com/versions, tell the person which version you move to, update it with the project's own package manager (`npm install @justonecx/sdk@latest`, or the same with pnpm, yarn or bun), and run the project's build or type check.
+- **Script tag** with `justonecx-sdk.global.js`: it always loads the newest version. Nothing to do.
+- **Script tag** with a version in the name (`justonecx-sdk.v0.4.0.global.js`): somebody pinned it on purpose. Say that a newer version exists, and change it only after a yes.
+
+No app code here, or JustOneCX is not installed yet: go on, a new install gets the newest version. The update reaches visitors when the person deploys their app, so tell them that.
+
+## The task
+
 Go through these in order and stop at the first failing one. Fix it, or give the person the exact link and steps.
 
 1. `workspace_status`:
@@ -22,6 +34,7 @@ Go through these in order and stop at the first failing one. Fix it, or give the
 
 ## Rules for every JustOneCX task
 
+- Every kind of job has its own skill: `justonecx-integrate`, `justonecx-plan`, `justonecx-tours`, `justonecx-announce`, `justonecx-surveys`, `justonecx-ai-agent`, `justonecx-support`, `justonecx-doctor`. When the task moves to another job, read that skill first. The list with links: https://docs.justonecx.com/ai/skills/index.md
 - You act as the signed-in person, limited to what their role allows and to the access level they approved. A `blocked` result is final: explain `message` to the person and give them `fixInDashboard.url` and its steps. Never try another route around it.
 - Everything you create is a draft. Publish only with the `publish_content` tool, only after showing the person the preview or the text and getting a clear yes. With a drafts-only connection, give them the dashboard link to publish.
 - Keys: save every item under a short, stable key (`export-flow`, `dark-mode-launch`). Reuse the key to update. Read first (`get_*`), then save with `expectedVersion`. A `conflict` means a person changed it: read again and show them the difference before saving.
