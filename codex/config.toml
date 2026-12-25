@@ -1,0 +1,5 @@
+# Add to ~/.codex/config.toml (or .codex/config.toml in a trusted project), then run:
+#   codex mcp login justonecx
+# A browser window opens to sign in to JustOneCX and approve access. No token goes in this file.
+[mcp_servers.justonecx]
+url = "https://api.justonecx.com/mcp"

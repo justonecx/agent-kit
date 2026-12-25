@@ -1,0 +1,12 @@
+{
+  "name": "justonecx",
+  "description": "Skills that let an AI coding assistant set up JustOneCX through its MCP server.",
+  "owner": { "name": "JustOneCX", "url": "https://justonecx.com" },
+  "plugins": [
+    {
+      "name": "justonecx",
+      "source": "./claude-plugin",
+      "description": "Set up JustOneCX (product tours, announcements, surveys, chat) from Claude Code."
+    }
+  ]
+}

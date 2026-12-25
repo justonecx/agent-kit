@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "justonecx": {
+      "url": "https://api.justonecx.com/mcp"
+    }
+  }
+}
