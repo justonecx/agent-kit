@@ -1,6 +1,6 @@
 {
   "name": "justonecx",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Set up JustOneCX from Claude Code: install the SDK, build product tours from your code, announce features, add surveys, and fix what doesn't show. Connects to the JustOneCX MCP server; you sign in once in the browser.",
   "author": { "name": "JustOneCX", "url": "https://justonecx.com" },
   "homepage": "https://docs.justonecx.com/ai/mcp",
